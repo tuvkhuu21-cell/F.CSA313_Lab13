@@ -1,3 +1,5 @@
+Claude (Anthropic) 
+Model version: Not recorded
 Write modern pytest unit tests for the following Python module.
 
 Requirements:
