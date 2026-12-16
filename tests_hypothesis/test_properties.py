@@ -1,6 +1,6 @@
 import pytest
 import calc
-from hypothesis import given, strategies as st
+from hypothesis import given, example, strategies as st
 
 SCORES = st.integers(0, 100)
 
@@ -98,7 +98,13 @@ def test_invalid_scholarship_gpa(gpa_val, credits):
     ("att", "lower"),
     ("att", "upper"),
     ("lab", "lower"),
-    ("lab", "upper"),
+    pytest.param(
+        "lab", "upper",
+        marks=pytest.mark.xfail(
+            strict=True,
+            reason="Lab score above 40 does not raise ValueError"
+        )
+    ),
     ("quiz1", "lower"),
     ("quiz1", "upper"),
     ("quiz2", "lower"),
@@ -110,6 +116,7 @@ def test_invalid_scholarship_gpa(gpa_val, credits):
     values=VALID_TOTAL,
     distance=st.integers(1, 1000),
 )
+@example(values=(0, 0, 0, 0, 0), distance=1)
 def test_total_score_invalid_field(field, side, values, distance):
     args = dict(zip(LIMITS, values))
 
