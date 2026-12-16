@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/tuvkhuu/Lab13/lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, cov-7.1.0, platformdirs-4.15.1
+collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+___________________ ERROR collecting tests_ai1/test_calc.py ____________________
+venv/lib/python3.14/site-packages/_pytest/python.py:498: in importtestmodule
+    mod = import_path(
+venv/lib/python3.14/site-packages/_pytest/pathlib.py:561: in import_path
+    mod = _import_module_using_spec(
+venv/lib/python3.14/site-packages/_pytest/pathlib.py:725: in _import_module_using_spec
+    spec.loader.exec_module(mod)  # type: ignore[union-attr]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv/lib/python3.14/site-packages/_pytest/assertion/rewrite.py:177: in exec_module
+    source_stat, co = _rewrite_test(fn, self.config)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+venv/lib/python3.14/site-packages/_pytest/assertion/rewrite.py:357: in _rewrite_test
+    tree = ast.parse(source, filename=strfn)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.14/ast.py:46: in parse
+    return compile(source, filename, mode, flags,
+E     File "/home/tuvkhuu/Lab13/lab13-autogen/tests_ai1/test_calc.py", line 1
+E       mkdir -p tests_ai1 results
+E                ^^^^^^^^^
+E   SyntaxError: invalid syntax
+=========================== short test summary info ============================
+ERROR tests_ai1/test_calc.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.68s ===============================

@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/tuvkhuu/Lab13/lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, cov-7.1.0, platformdirs-4.15.1
+collected 145 items
+
+tests_ai2/test_calc.py ................................................. [ 33%]
+.........................................x....x......................... [ 83%]
+...................FFF..                                                 [100%]
+
+=================================== FAILURES ===================================
+__________ test_total_score_rejects_lab_above_specified_maximum[40.5] __________
+
+lab = 40.5
+
+    @pytest.mark.parametrize("lab", [40.5, 45, 50, 50.01])
+    def test_total_score_rejects_lab_above_specified_maximum(lab):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:228: Failed
+___________ test_total_score_rejects_lab_above_specified_maximum[45] ___________
+
+lab = 45
+
+    @pytest.mark.parametrize("lab", [40.5, 45, 50, 50.01])
+    def test_total_score_rejects_lab_above_specified_maximum(lab):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:228: Failed
+___________ test_total_score_rejects_lab_above_specified_maximum[50] ___________
+
+lab = 50
+
+    @pytest.mark.parametrize("lab", [40.5, 45, 50, 50.01])
+    def test_total_score_rejects_lab_above_specified_maximum(lab):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:228: Failed
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc.py::test_total_score_rejects_lab_above_specified_maximum[40.5]
+FAILED tests_ai2/test_calc.py::test_total_score_rejects_lab_above_specified_maximum[45]
+FAILED tests_ai2/test_calc.py::test_total_score_rejects_lab_above_specified_maximum[50]
+=================== 3 failed, 140 passed, 2 xfailed in 0.32s ===================

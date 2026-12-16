@@ -1,0 +1,49 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/tuvkhuu/Lab13/lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, cov-7.1.0, platformdirs-4.15.1
+collected 131 items
+
+tests_ai2/test_calc.py ................................................. [ 37%]
+.........................................F....F......................... [ 92%]
+..........                                                               [100%]
+
+=================================== FAILURES ===================================
+____________ test_total_score_rejects_value_above_maximum[0.01-lab] ____________
+
+name = 'lab', excess = 0.01
+
+    @pytest.mark.parametrize("name", MAXIMUMS)
+    @pytest.mark.parametrize("excess", [0.01, 1])
+    def test_total_score_rejects_value_above_maximum(name, excess):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:162: Failed
+_____________ test_total_score_rejects_value_above_maximum[1-lab] ______________
+
+name = 'lab', excess = 1
+
+    @pytest.mark.parametrize("name", MAXIMUMS)
+    @pytest.mark.parametrize("excess", [0.01, 1])
+    def test_total_score_rejects_value_above_maximum(name, excess):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:162: Failed
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai2-before.json
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc.py::test_total_score_rejects_value_above_maximum[0.01-lab]
+FAILED tests_ai2/test_calc.py::test_total_score_rejects_value_above_maximum[1-lab]
+======================== 2 failed, 129 passed in 0.49s =========================
