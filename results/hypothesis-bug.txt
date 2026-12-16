@@ -1,0 +1,76 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.4.2, pluggy-1.7.0
+rootdir: /home/tuvkhuu/Lab13/lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, cov-7.1.0, platformdirs-4.15.1
+collected 18 items
+
+tests_hypothesis/test_properties.py ...........F......                   [100%]
+
+=================================== FAILURES ===================================
+__________________ test_total_score_invalid_field[lab-upper] ___________________
+
+field = 'lab', side = 'upper'
+
+    @pytest.mark.parametrize("field,side", [
+>       ("att", "lower"),
+                   ^^^^^^^
+        ("att", "upper"),
+        ("lab", "lower"),
+        ("lab", "upper"),
+        ("quiz1", "lower"),
+        ("quiz1", "upper"),
+        ("quiz2", "lower"),
+        ("quiz2", "upper"),
+        ("exam", "lower"),
+        ("exam", "upper"),
+    ])
+
+tests_hypothesis/test_properties.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+field = 'lab', side = 'upper', values = (0, 0, 0, 0, 0), distance = 1
+
+    @pytest.mark.parametrize("field,side", [
+        ("att", "lower"),
+        ("att", "upper"),
+        ("lab", "lower"),
+        ("lab", "upper"),
+        ("quiz1", "lower"),
+        ("quiz1", "upper"),
+        ("quiz2", "lower"),
+        ("quiz2", "upper"),
+        ("exam", "lower"),
+        ("exam", "upper"),
+    ])
+    @given(
+        values=VALID_TOTAL,
+        distance=st.integers(1, 1000),
+    )
+    def test_total_score_invalid_field(field, side, values, distance):
+        args = dict(zip(LIMITS, values))
+    
+        if side == "lower":
+            args[field] = -distance
+        else:
+            args[field] = LIMITS[field] + distance
+    
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+E       Failing test case: test_total_score_invalid_field(
+E           field='lab',
+E           side='upper',
+E           values=(0, 0, 0, 0, 0),  # or any other generated value
+E           distance=1,
+E       )
+E       Explanation:
+E           These lines were always and only run by failing test cases:
+E               /home/tuvkhuu/Lab13/lab13-autogen/calc.py:64
+
+tests_hypothesis/test_properties.py:121: Failed
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-16--f4c66780.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_total_score_invalid_field[lab-upper]
+========================= 1 failed, 17 passed in 2.25s =========================
